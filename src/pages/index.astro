@@ -8,6 +8,12 @@ import '../styles/global.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Kyotaite Muhusin – Advocate &amp; Legal Professional</title>
+    <script is:inline>
+      var savedTheme = localStorage.getItem('kyotaite-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    </script>
     <link
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Instrument+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
@@ -16,7 +22,10 @@ import '../styles/global.css';
   <body>
     <header class="mobile-bar">
       <a href="#home"><b>Kyotaite Muhusin</b><small>ADVOCATE | AVIATION SECURITY EXPERT</small></a>
-      <button class="mobile-menu" id="open-menu" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
+      <div class="mobile-controls">
+        <button class="theme-toggle" data-theme-toggle type="button">THEME</button>
+        <button class="mobile-menu" id="open-menu" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
+      </div>
     </header>
     <div class="mobile-overlay" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="mobile-overlay-top"><span>NAVIGATION</span><button class="mobile-menu" id="close-menu">CLOSE</button></div>
@@ -43,7 +52,10 @@ import '../styles/global.css';
         <a href="#insights"><span>05</span>Expertise</a>
         <a href="#contact"><span>06</span>Contact</a>
       </nav>
-      <div class="foot">ADVOCATE | UGANDA</div>
+      <div class="foot">
+        <span>ADVOCATE | UGANDA</span>
+        <button class="theme-toggle" data-theme-toggle type="button">THEME</button>
+      </div>
     </aside>
 
     <main>
@@ -210,6 +222,29 @@ import '../styles/global.css';
             dot.classList.toggle('on', dotIndex === index);
           });
         }, { passive: true });
+
+        var themeButtons = [].slice.call(document.querySelectorAll('[data-theme-toggle]'));
+        var systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+        function currentTheme() {
+          return document.documentElement.dataset.theme || (systemTheme.matches ? 'light' : 'dark');
+        }
+        function updateThemeButtons() {
+          var nextTheme = currentTheme() === 'light' ? 'dark' : 'light';
+          themeButtons.forEach(function (button) {
+            button.textContent = nextTheme.toUpperCase();
+            button.setAttribute('aria-label', 'Switch to ' + nextTheme + ' mode');
+          });
+        }
+        themeButtons.forEach(function (button) {
+          button.addEventListener('click', function () {
+            var nextTheme = currentTheme() === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = nextTheme;
+            localStorage.setItem('kyotaite-theme', nextTheme);
+            updateThemeButtons();
+          });
+        });
+        systemTheme.addEventListener('change', updateThemeButtons);
+        updateThemeButtons();
       })();
     </script>
   </body>
