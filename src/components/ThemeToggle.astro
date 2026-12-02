@@ -1,0 +1,21 @@
+---
+import Moon02Icon from '@hugeicons/core-free-icons/Moon02Icon';
+import Sun01Icon from '@hugeicons/core-free-icons/Sun01Icon';
+---
+
+<button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme">
+  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    {Sun01Icon.map(([tag, attributes]) => {
+      const Element = tag;
+      const { key, ...svgAttributes } = attributes;
+      return <Element {...svgAttributes} />;
+    })}
+  </svg>
+  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    {Moon02Icon.map(([tag, attributes]) => {
+      const Element = tag;
+      const { key, ...svgAttributes } = attributes;
+      return <Element {...svgAttributes} />;
+    })}
+  </svg>
+</button>

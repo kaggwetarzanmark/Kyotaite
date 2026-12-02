@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
 ---
 
 <!DOCTYPE html>
@@ -23,7 +24,7 @@ import '../styles/global.css';
     <header class="mobile-bar">
       <a href="#home"><b>Kyotaite Muhusin</b><small>ADVOCATE | AVIATION SECURITY EXPERT</small></a>
       <div class="mobile-controls">
-        <button class="theme-toggle" data-theme-toggle type="button">THEME</button>
+        <ThemeToggle />
         <button class="mobile-menu" id="open-menu" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
       </div>
     </header>
@@ -54,7 +55,7 @@ import '../styles/global.css';
       </nav>
       <div class="foot">
         <span>ADVOCATE | UGANDA</span>
-        <button class="theme-toggle" data-theme-toggle type="button">THEME</button>
+        <ThemeToggle />
       </div>
     </aside>
 
@@ -231,7 +232,7 @@ import '../styles/global.css';
         function updateThemeButtons() {
           var nextTheme = currentTheme() === 'light' ? 'dark' : 'light';
           themeButtons.forEach(function (button) {
-            button.textContent = nextTheme.toUpperCase();
+            button.dataset.currentTheme = currentTheme();
             button.setAttribute('aria-label', 'Switch to ' + nextTheme + ' mode');
           });
         }

@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
     "astro": "5.18.2"
   }
 }
